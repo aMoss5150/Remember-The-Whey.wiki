@@ -1,11 +1,7 @@
 # Welcome to the Remember-The-Whey wiki!
 
+RememberTheWhey, a [rememberthemilk.com] clone, is a website for users to plan their workouts for a given time period, and provide an easy to follow structure.
 
-This example will be based off of [rememberthemilk.com].
-
-Bluebird, a [Twitter] clone, is a social media application that allows users to
-publicly share short snippets of text that can be viewed and liked by other
-users.
 
 ## [Feature List]
 
