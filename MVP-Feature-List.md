@@ -1,7 +1,5 @@
 MVP List
 
-RememberTheWhey, a rememberthemilk.com clone, is a website for users to plan their workouts for a given time period, and provide an easy to follow structure.
-
 1. New account creation, log in, log out, and guest/demo login
 Users can sign up, log in, and log out.
 Users can use a demo log in to try the site.
