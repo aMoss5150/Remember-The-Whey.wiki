@@ -2,53 +2,41 @@
 
 ## `users`
 
-| column name | data type | details                   |
-|-------------|-----------|---------------------------|
-| id          | integer   | not null, primary key     |
-| username    | string    | not null,                 |
-| email       | string    | not null, indexed, unique |
-| created_at  | datetime  | not null                  |
-| updated-at  | datetime  | not null                  |
-
-* index on `email, unique: true`
-
-## `fauxtweets`
-
-| column name | data type | details               |
+| Column Name | Data Type | Details               |
 |-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| content     | string    | not null              |
-| userId      | integer   | not null, foreign key |
-| created_at  | datetime  | not null              |
-| updated-at  | datetime  | not null              |
+| id          | Integer   | Not Null, Primary Key |
+| firstName   | String    | Not Null              |
+| lastName    | String    | Not Null              |
+| email       | String    | Not Null, Unique      |
+| hashPW      | String    | Not Null              |
+| created_at  | dateTime  | Not Null              |
+| updated_at  | dateTime  | Not Null              |
+
+* unique: true`
+
+## `lists`
+
+| Column Name  | Data Type | Details               |
+|--------------|-----------|-----------------------|
+| id           | Integer   | Not Null, Primary Key |
+| userId       | Integer   | Not Null, Foreign Key |
+| name         | String    | Not Null              |
+| created_at   | dateTime  | Not Null              |
+| updated_at   | dateTime  | Not Null              |
 
 * `userId` references `users` table
 
-## `fauxcomments`
+## `tasks`
 
-| column name   | data type | details               |
-|---------------|-----------|-----------------------|
-| id            | integer   | not null, primary key |
-| content       | string    | not null              |
-| userId        | integer   | not null, foreign key |
-| fauxCommentId | integer   | not null, foreign key |
-| created_at    | datetime  | not null              |
-| updated-at    | datetime  | not null              |
+| Column Name | Data Type | Details                 |
+|-------------|-----------|-------------------------|
+| id          | Integer   | Not Null, Primary Key   |
+| name        | String    | Not Null                |
+| complete    | Boolean   | Not Null, Default False |
+| dueDate     | dateTime  |                         |
+| notes       | Text      |                         |
+| listsId     | Integer   | Not Null, Foreign Key   |
+| created_at  | dateTime  | Not Null                |
+| updated_at  | dateTime  | Not Null                |
 
-* `userId` references `users` table
-* `fauxCommentId` references `fauxcomments` table
-
-## `fauxlikes`
-
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| userId        | integer   | not null, indexed, foreign key |
-| fauxTweetId   | integer   | indexed, foreign key           |
-| fauxCommentId | integer   | indexed, foreign key           |
-
-* `userId` references `users` table
-* `fauxTweetId` references `fauxtweets` table
-* `fauxCommentId` references `fauxcomments` table
-* Unique index on `[userId, fauxTweetId]`
-* Unique index on `[userId, fauxCommentId]`
+* `listsId` references `lists` table
