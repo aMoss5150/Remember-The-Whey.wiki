@@ -24,6 +24,7 @@
 | created_at   | dateTime  | Not Null              |
 | updated_at   | dateTime  | Not Null              |
 
+
 * `userId` references `users` table
 
 ## `tasks`
@@ -33,10 +34,15 @@
 | id          | Integer   | Not Null, Primary Key   |
 | name        | String    | Not Null                |
 | complete    | Boolean   | Not Null, Default False |
-| dueDate     | dateTime  |                         |
+| date        | dateTime  |                         |
 | notes       | Text      |                         |
 | listsId     | Integer   | Not Null, Foreign Key   |
 | created_at  | dateTime  | Not Null                |
 | updated_at  | dateTime  | Not Null                |
+| sets        | Integer   | Not Null, Greater > 0   |
+| reps        | Integer   | Greater > 0             |
+| duration    | Integer   |                         |
+
+
 
 * `listsId` references `lists` table
