@@ -37,11 +37,12 @@
 | date        | dateTime  |                         |
 | notes       | Text      |                         |
 | listsId     | Integer   | Not Null, Foreign Key   |
-| created_at  | dateTime  | Not Null                |
-| updated_at  | dateTime  | Not Null                |
 | sets        | Integer   | Not Null, Greater > 0   |
 | reps        | Integer   | Greater > 0             |
 | duration    | Integer   |                         |
+| repeats     | Integer   | Not Null, Default False |
+| created_at  | dateTime  | Not Null                |
+| updated_at  | dateTime  | Not Null                |
 
 
 
