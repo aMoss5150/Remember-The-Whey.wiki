@@ -5,45 +5,45 @@
 | Column Name | Data Type | Details               |
 |-------------|-----------|-----------------------|
 | id          | Integer   | Not Null, Primary Key |
+| username    | String    | Not Null              |
 | firstName   | String    | Not Null              |
 | lastName    | String    | Not Null              |
 | email       | String    | Not Null, Unique      |
-| hashPW      | String    | Not Null              |
+| hashedPassword|String   | Not Null              |
 | created_at  | dateTime  | Not Null              |
 | updated_at  | dateTime  | Not Null              |
 
-* unique: true`
-
-## `lists`
+## `restaurants`
 
 | Column Name  | Data Type | Details               |
 |--------------|-----------|-----------------------|
 | id           | Integer   | Not Null, Primary Key |
-| userId       | Integer   | Not Null, Foreign Key |
 | name         | String    | Not Null              |
+| imageUrl     | String    | Not Null              |
+| url          | String    | Not Null              |
+| transactions | Array     | Not Null              |
+| catgories    | Text      | Not Null              |
+| rating       | Integer   |                       |
+| price        | String    |                       |
+| location     | Text      | Not Null              |
+| phoneNum     | String    | Not Null              |
 | created_at   | dateTime  | Not Null              |
 | updated_at   | dateTime  | Not Null              |
 
-
-* `userId` references `users` table
-
-## `tasks`
+## `reviews`
 
 | Column Name | Data Type | Details                 |
 |-------------|-----------|-------------------------|
 | id          | Integer   | Not Null, Primary Key   |
-| name        | String    | Not Null                |
-| complete    | Boolean   | Not Null, Default False |
-| date        | dateTime  |                         |
-| notes       | Text      |                         |
-| listsId     | Integer   | Not Null, Foreign Key   |
-| sets        | Integer   | Not Null, Greater > 0   |
-| reps        | Integer   | Greater > 0             |
-| duration    | Integer   |                         |
-| repeats     | Integer   | Not Null, Default False |
+| title       | String    | Not Null                |
+| userId      | Integer   | Not Null, Foreign Key   |
+| restId      | Integer   | Not Null, Foreign Key   |
+| content     | Text      | Not Null                |
+| rating      | Integer   | Not Null                |
 | created_at  | dateTime  | Not Null                |
 | updated_at  | dateTime  | Not Null                |
 
 
 
-* `listsId` references `lists` table
+* `userId` references `users` table
+* `restId` references `restaurants` table
